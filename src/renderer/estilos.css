@@ -1,5 +1,98 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 1rem;
   font-family: system-ui, sans-serif;
+  color: #1f2933;
+  background: #f3f5f7;
+}
+
+main {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+section[aria-label='Pantalla'] {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+#expresion,
+#resultado {
+  display: block;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+#expresion {
+  min-height: 1.5em;
+  max-height: 3em;
+  overflow-y: auto;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+#resultado {
+  min-height: 1.25em;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#error {
+  min-height: 1.5em;
+  margin: 0;
+  line-height: 1.5;
+  text-align: right;
+  color: #b42318;
+}
+
+#botonera {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #cbd2d9;
+  border-radius: 0.4rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e4e7eb;
+}
+
+button:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 1px;
+}
+
+#botonera button {
+  min-height: 2.5rem;
+  font-size: 1.1rem;
+}
+
+#botonera [data-tipo='calcular'] {
+  color: #fff;
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+
+#botonera [data-tipo='calcular']:hover {
+  background: #1e40af;
 }
