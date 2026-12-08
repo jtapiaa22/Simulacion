@@ -2,7 +2,7 @@
 
 export class ErrorDeCalculo extends Error {}
 
-const ELEMENTO = /\d+(?:,\d+)?|,\d+|[+−×÷]/y;
+const ELEMENTO = /\d+(?:,\d+)?|,\d+|[+−×÷()]/y;
 
 // Un total más chico que esto, en relación con el mayor término, es un resto de punto flotante.
 const TOLERANCIA = 1e-15;
@@ -46,7 +46,14 @@ export function evaluar(expresion) {
   }
 
   function conSigno() {
-    return avanzarSi('−') ? -numero() : numero();
+    return avanzarSi('−') ? -valor() : valor();
+  }
+
+  function valor() {
+    if (!avanzarSi('(')) return numero();
+    const total = suma();
+    if (!avanzarSi(')')) throw expresionInvalida();
+    return total;
   }
 
   function numero() {
