@@ -13,10 +13,63 @@ describe('Contrato §1: calcular', () => {
 });
 
 describe('HU-01 · Operaciones básicas', () => {
-  it.todo('HU-01 CA1: 12,5×4 da 50');
-  it.todo('HU-01 CA2: 0,1+0,2 da 0,3');
-  it.todo('HU-01 CA3: −5+3 da −2');
-  it.todo('HU-01 CA4: 8÷0 da el error de división por cero');
+  const resultado = (texto) => ({ ok: true, resultado: texto });
+  const invalida = { ok: false, error: 'Expresión inválida' };
+
+  it('HU-01 CA1: 12,5×4 da 50', () => {
+    expect(calcular('12,5×4')).toEqual(resultado('50'));
+  });
+
+  it('HU-01 CA2: 0,1+0,2 da 0,3', () => {
+    expect(calcular('0,1+0,2')).toEqual(resultado('0,3'));
+  });
+
+  it('HU-01 CA3: −5+3 da −2', () => {
+    expect(calcular('−5+3')).toEqual(resultado('−2'));
+  });
+
+  it.each(['8÷0', '0÷0', '8÷−0', '1+8÷0,0'])(
+    'HU-01 CA4: %s da el error de división por cero',
+    (expresion) => {
+      expect(calcular(expresion)).toEqual({ ok: false, error: 'No se puede dividir por cero' });
+    },
+  );
+
+  it.each([
+    ['7−10', '−3'],
+    ['8÷4÷2', '1'],
+    ['1÷3', '0,3333333333'],
+    [',5+1', '1,5'],
+    ['5×−2', '−10'],
+    ['5−−2', '7'],
+  ])('calcula %s = %s', (expresion, esperado) => {
+    expect(calcular(expresion)).toEqual(resultado(esperado));
+  });
+
+  it.each(['0,3−0,1−0,2', '0,1×3−0,3', '100,1−100−0,1'])(
+    'RNF-04: %s da 0, sin restos de punto flotante',
+    (expresion) => {
+      expect(calcular(expresion)).toEqual(resultado('0'));
+    },
+  );
+
+  it('RNF-04: no confunde una diferencia chica con cero', () => {
+    expect(calcular('123456789012345−123456789012344')).toEqual(resultado('1'));
+  });
+
+  it.each(['5,', '1,2,3', ',', '×5', '+5', '5×÷2', '−−5', '5−−−2', '5 + 2', '5-2', '1.5', 'hola'])(
+    'rechaza %s',
+    (expresion) => {
+      expect(calcular(expresion)).toEqual(invalida);
+    },
+  );
+
+  it('acepta hasta 200 caracteres', () => {
+    const limite = '1+'.repeat(99) + '10';
+    expect(limite).toHaveLength(200);
+    expect(calcular(limite)).toEqual(resultado('109'));
+    expect(calcular(limite + '0')).toEqual(invalida);
+  });
 });
 
 describe('HU-02 · Paréntesis y precedencia', () => {
