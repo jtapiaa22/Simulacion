@@ -1,0 +1,28 @@
+{
+  "name": "calculadora-cientifica",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calculadora científica de escritorio para estudiantes",
+  "type": "module",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "electron": "^45.6.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
+  }
+}
