@@ -73,10 +73,52 @@ describe('HU-01 · Operaciones básicas', () => {
 });
 
 describe('HU-02 · Paréntesis y precedencia', () => {
-  it.todo('HU-02 CA1: 2+3×4 da 14');
-  it.todo('HU-02 CA2: 2+3×(4−1) da 11');
-  it.todo('HU-02 CA3: 10−4−3 da 3');
-  it.todo('HU-02 CA4: (2+3 y 5+ dan "Expresión inválida"');
+  it('HU-02 CA1: 2+3×4 da 14', () => {
+    expect(calcular('2+3×4')).toEqual({ ok: true, resultado: '14' });
+  });
+
+  it('HU-02 CA2: 2+3×(4−1) da 11', () => {
+    expect(calcular('2+3×(4−1)')).toEqual({ ok: true, resultado: '11' });
+  });
+
+  it('HU-02 CA3: 10−4−3 da 3', () => {
+    expect(calcular('10−4−3')).toEqual({ ok: true, resultado: '3' });
+  });
+
+  it.each(['(2+3', '5+'])('HU-02 CA4: %s da "Expresión inválida"', (expresion) => {
+    expect(calcular(expresion)).toEqual({ ok: false, error: 'Expresión inválida' });
+  });
+
+  it.each([
+    ['(2+3)×4', '20'],
+    ['((2+3)×(4−1))÷5', '3'],
+    ['10−(4−3)', '9'],
+    ['−(2+3)', '−5'],
+    ['5×(−2)', '−10'],
+    ['(7)', '7'],
+  ])('calcula %s = %s', (expresion, esperado) => {
+    expect(calcular(expresion)).toEqual({ ok: true, resultado: esperado });
+  });
+
+  it.each(['()', '2+3)', ')2+3(', '2(3)', '(2)3', '(2)(3)', '(5+)', '('])(
+    'rechaza %s',
+    (expresion) => {
+      expect(calcular(expresion)).toEqual({ ok: false, error: 'Expresión inválida' });
+    },
+  );
+
+  it('detecta un divisor que da cero entre paréntesis', () => {
+    expect(calcular('1÷(0,1+0,2−0,3)')).toEqual({
+      ok: false,
+      error: 'No se puede dividir por cero',
+    });
+  });
+
+  it('acepta paréntesis anidados hasta el límite de 200 caracteres', () => {
+    const expresion = '('.repeat(99) + '12' + ')'.repeat(99);
+    expect(expresion).toHaveLength(200);
+    expect(calcular(expresion)).toEqual({ ok: true, resultado: '12' });
+  });
 });
 
 describe('HU-03 · Potencias y raíces', () => {
