@@ -280,7 +280,7 @@ Los tests de los CA figuran como pendientes (`it.todo`) hasta que se implemente 
 
 | RU | RF | HU | Módulo | Test |
 |---|---|---|---|---|
-| RU-01 | RF-01, RF-02 | HU-01 | `src/core/calcular.js` | `tests/core/calcular.test.js` |
+| RU-01 | RF-01, RF-02 | HU-01 | `src/core/calcular.js`, `evaluar.js`, `formato.js` | `tests/core/calcular.test.js`, `formato.test.js` |
 | RU-02 | RF-02, RF-04 | HU-02 | `src/core/calcular.js` | `tests/core/calcular.test.js` |
 | RU-03 | RF-02, RF-05 | HU-03 | `src/core/calcular.js` | `tests/core/calcular.test.js` |
 | RU-03 | RF-02, RF-06 | HU-04 | `src/core/calcular.js` | `tests/core/calcular.test.js` |

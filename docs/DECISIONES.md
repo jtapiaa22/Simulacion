@@ -47,3 +47,10 @@
 - **Decisión:** un número empieza una expresión nueva y un operador continúa desde el resultado (HU-06, CA5 y CA6).
 - **Por qué:** permite encadenar cuentas sin tener que borrar la pantalla antes de cada una.
 - **Se descartó:** seguir editando la expresión anterior, porque `7+2` seguido de `5` quedaría `7+25`.
+
+## D-09 · Tolerancia de punto flotante en sumas y restas
+
+- **Decisión:** si el total de una cadena de sumas y restas es menor que 10⁻¹⁵ veces el mayor valor que intervino (términos o totales parciales), vale `0`. Está en `src/core/evaluar.js` (`TOLERANCIA`).
+- **Por qué:** redondear a 10 cifras (RNF-04) no alcanza cuando los términos se cancelan: `0,3−0,1−0,2` mostraba un resto de alrededor de 10⁻¹⁷ en lugar de `0`.
+- **Costo:** se pierden diferencias reales más allá de unas 15 cifras, cerca del límite de precisión de los números de JavaScript.
+- **Se descartó:** comparar solo los dos últimos valores, porque no resuelve `100,1−100−0,1`, y sumar una librería de decimales, por D-02.

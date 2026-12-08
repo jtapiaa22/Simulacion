@@ -1,10 +1,8 @@
 // Contrato §1 · Dueño: Jorge
+import { ErrorDeCalculo, evaluar } from './evaluar.js';
+import { formatear } from './formato.js';
 
-// STUB: respuestas fijas para que la interfaz avance sin esperar el motor de cálculo.
-const RESPUESTAS = {
-  '7+2': { ok: true, resultado: '9' },
-  '8÷0': { ok: false, error: 'No se puede dividir por cero' },
-};
+const MAXIMO_CARACTERES = 200;
 
 /**
  * @param {string} expresion
@@ -12,5 +10,11 @@ const RESPUESTAS = {
  * @returns {{ ok: true, resultado: string } | { ok: false, error: string }}
  */
 export function calcular(expresion, unidad = 'DEG') {
-  return RESPUESTAS[expresion] ?? { ok: false, error: 'Expresión inválida' };
+  if (expresion.length > MAXIMO_CARACTERES) return { ok: false, error: 'Expresión inválida' };
+  try {
+    return { ok: true, resultado: formatear(evaluar(expresion)) };
+  } catch (error) {
+    if (error instanceof ErrorDeCalculo) return { ok: false, error: error.message };
+    throw error;
+  }
 }
