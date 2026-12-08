@@ -1,12 +1,16 @@
 // Contrato §2 · Dueño: Alejandro
 
+const MAXIMO_CARACTERES = 200;
+const ULTIMO_ELEMENTO = /(?:(?:√|sen|cos|tan|log|ln)\(|.)$/u;
+
 /**
  * @param {string} expresion
  * @param {string} elemento
  * @returns {string}
  */
 export function agregarElemento(expresion, elemento) {
-  return expresion + elemento; // STUB: falta el límite de 200 caracteres.
+  const nueva = expresion + elemento;
+  return nueva.length > MAXIMO_CARACTERES ? expresion : nueva;
 }
 
 /**
@@ -14,7 +18,7 @@ export function agregarElemento(expresion, elemento) {
  * @returns {string}
  */
 export function borrarUltimo(expresion) {
-  return expresion.slice(0, -1); // STUB: falta borrar funciones enteras, como "sen(".
+  return expresion.replace(ULTIMO_ELEMENTO, '');
 }
 
 /**
@@ -23,5 +27,6 @@ export function borrarUltimo(expresion) {
  * @returns {string}
  */
 export function insertarResultado(expresion, resultado) {
-  return expresion + resultado; // STUB: faltan los paréntesis y el límite.
+  const necesitaParentesis = resultado.startsWith('−') || resultado.includes('×');
+  return agregarElemento(expresion, necesitaParentesis ? `(${resultado})` : resultado);
 }
